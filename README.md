@@ -23,7 +23,19 @@ comments: true
 Write here.
 ```
 
-## Preview it
+You can do all of this on github.com: open the file, click the pencil, and commit. The site updates by itself a few minutes later.
+
+## How publishing works
+
+1. A change lands on `master`.
+2. GitHub builds the pages (`.github/workflows/site.yml`).
+3. GitHub Pages serves them at brandonwolfson.com.
+
+There are no keys or passwords to look after. It needs one repository setting: Settings > Pages > Source set to "GitHub Actions". If a change doesn't show up, the Actions tab says why.
+
+## Preview on your computer (optional)
+
+Needs the Ruby version in `.ruby-version`.
 
 ```sh
 bundle install
@@ -31,7 +43,3 @@ bundle exec jekyll serve
 ```
 
 Then open http://localhost:4000.
-
-## Publish
-
-Pushing to `master` builds the site and puts it on the `gh-pages` branch, which GitHub Pages serves.

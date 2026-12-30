@@ -1,125 +1,49 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your whole blog.
-#
-# If you need help with YAML syntax, here are some quick references for you: 
-# https://learn-the-web.algonquindesign.ca/topics/markdown-yaml-cheat-sheet/#yaml
-# https://learnxinyminutes.com/docs/yaml/
-
 title: Brandon Wolfson
 description: The digital home of Brandon Wolfson.
-github_username: bwolfson97
-# you can comment the below line out if your repo name is not different than your baseurl
-github_repo: "website"
+url: "https://www.brandonwolfson.com"
+baseurl: ""
 
-# OPTIONAL: override baseurl and url if using a custom domain
-# Note: leave out the trailing / from this value. 
-url: "https://brandonwolfson.com" # the base hostname & protocol for your site, e.g. http://example.com
+# Links in the footer, in this order.
+links:
+  - name: X
+    url: https://x.com/alkjdfnasldkjfn
+  - name: LinkedIn
+    url: https://www.linkedin.com/in/bw97
+  - name: GitHub
+    url: https://github.com/bwolfson97
 
-###########################################################
-#########  Special Instructions for baseurl ###############
-#
-#### Scenario One: If you do not have a Custom Domain #####
-#    -  if you are not using a custom domain, the baseurl *must* be set to your repo name
-# 
-####  Scenario Two: If you have a Custom Domain #####
-# 1. If your domain does NOT have a subpath, this leave this value as ""
-# 2. If your domain does have a subpath, you must preceed the value with a / and NOT have a / at the end.  
-#      For example: 
-#           "" is valid
-#           "/blog"        is valid
-#            "/blog/site/" is invalid  ( / at the end)
-#            "/blog/site"  is valid
-#            "blog/site"   is invalid  ( because doesn't begin with a /)
-#
-# 3. You must replace the parameter `baseurl` in _action_files/settings.ini with the same value as you set here but WITHOUT QUOTES.
-#
-baseurl: "" # the subpath of your site, e.g. "/blog".
+# Reader comments on posts are stored as issues in this repo (https://utteranc.es).
+comments_repo: bwolfson97/website
 
-# Github and twitter are optional:
-minima:
-  social_links:
-    github: bwolfson97
-    linkedin: bw97
+author:
+  name: Brandon Wolfson
+  twitter: alkjdfnasldkjfn
+twitter:
+  username: alkjdfnasldkjfn
+social:
+  name: Brandon Wolfson
+  links:
+    - https://x.com/alkjdfnasldkjfn
+    - https://www.linkedin.com/in/bw97
+    - https://github.com/bwolfson97
 
-# Set this to true to get LaTeX math equation support
-use_math: 
-
-# Set this to true to display the summary of your blog post under your title on the Home page.
-show_description: true
-
-# Set this to true to display image previews on home page, if they exist
-show_image: false
-
-# Set this to true to turn on annotations with hypothes.is (https://web.hypothes.is/)
-annotations: false
-
-# Set this to true to display tags on each post
-show_tags: true
-
-# Add your Google Analytics ID here if you have one and want to use it
-google_analytics: 
-
-exclude:
-  - docker-compose.yml
-  - action.yml
-  - Makefile
-
-# this setting allows you to keep pages organized in the _pages folder
-include:
-  - _pages
-
-# This specifies what badges are turned on by default for notebook posts.
-default_badges:
-  github: true
-  binder: true
-  colab: true
-
-# Escape HTML in post descriptions
-html_escape:
-  description: false
-
-# Everything below here should be left alone. Modifications may break fastpages
-future: true
-theme: minima
 plugins:
   - jekyll-feed
-  - jekyll-gist
-  - jekyll-octicons
-  - jekyll-toc
-  - jekyll-twitter-plugin
-  - jekyll-relative-links
+  - jekyll-redirect-from
   - jekyll-seo-tag
-  - jekyll-remote-theme
-  - jekyll-paginate
   - jekyll-sitemap
-  - jemoji
 
-# See https://jekyllrb.com/docs/pagination/
-# For pagination to work, you cannot have index.md at the root of your repo, instead you must rename this file to index.html
-paginate: 15
-paginate_path: /page:num/
+defaults:
+  - scope: { path: "" }
+    values:
+      layout: default
+      image: { path: /images/social-card.png, width: 1200, height: 630, alt: "Brandon Wolfson, with a hand-drawn robot waving" }
+  - scope: { path: "", type: posts }
+    values:
+      layout: post
 
-remote_theme: jekyll/minima
-
-titles_from_headings:
-  enabled:     true
-  strip_title: true
-  collections: true
-
-highlighter: rouge
-markdown: kramdown
 kramdown:
-  math_engine: katex
   input: GFM
-  auto_ids: true
   hard_wrap: false
-  syntax_highlighter: rouge
 
-# to limit size of xml as it can grow quite large.
-feed:
-  posts_limit: 5 #default posts_limit: 10
-  excerpt_only: true
-  
-exclude:
-  - settings.ini
+exclude: [Gemfile, Gemfile.lock, README.md, LICENSE, vendor]

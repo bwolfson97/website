@@ -1,0 +1,43 @@
+name: Site
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Build
+        run: bundle exec jekyll build --strict_front_matter
+        env:
+          JEKYLL_ENV: production
+
+      - name: Stop if any placeholder text is left
+        if: github.ref == 'refs/heads/master'
+        run: |
+          if grep -rn 'class="you"' _site --include='*.html'; then
+            echo "::error::Some gray placeholder text is still on the site. Replace it in index.md and about.md, then push again."
+            exit 1
+          fi
+
+      - name: Publish
+        if: github.ref == 'refs/heads/master'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.SSH_DEPLOY_KEY }}
+          publish_dir: ./_site

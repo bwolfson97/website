@@ -1,0 +1,99 @@
+@font-face{font-family:Figtree;src:url(../fonts/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(../fonts/figtree-latin-wght-italic.woff2) format("woff2");font-weight:300 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Gochi Hand";src:url(../fonts/gochi-hand-latin-400-normal.woff2) format("woff2");font-display:swap}
+
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#161616;color-scheme:light;font:400 19px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0;padding:0}
+h1,h2,h3{font-weight:700;line-height:1.15;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5.4vw,48px)}
+h2{font-size:26px;margin:40px 0 12px}
+h3{font-size:21px;margin:30px 0 8px}
+p+p{margin-top:18px}
+h1+*{margin-top:20px}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1.5px}
+:focus-visible{outline:3px dashed #111;outline-offset:4px}
+svg,img{display:block;max-width:100%;height:auto}
+.defs{position:absolute}
+.soft{color:#5c5c5c}
+.page{max-width:780px;margin:auto;padding:0 20px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+main{flex:1;padding:26px 0 40px}
+
+/* Text still waiting for Brandon's own words */
+.you{background:#ececec;color:#4b4b4b;border-radius:6px;padding:6px 10px}
+h1.you{display:table}
+
+/* Hand-drawn bits */
+.rule{height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='14'%3E%3Cpath d='M0 7q15-10 30 0t30 0' fill='none' stroke='%23111' stroke-width='3'/%3E%3C/svg%3E") 0 0/52px 12px repeat-x}
+.d *{fill:none;stroke:#111;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.d .f{fill:#fff}.d .k{fill:#111}.d .z{stroke:none}.d .t{stroke-width:2.5}
+
+nav{display:flex;gap:2px 6px;padding:22px 0 18px;align-items:center;flex-wrap:wrap}
+.logo{font:30px/1 "Gochi Hand","Comic Sans MS",cursive;margin-right:auto;text-decoration:none}
+nav a:not(.logo){position:relative;padding:8px 14px;text-decoration:none;font-size:18px}
+nav a:not(.logo):hover{text-decoration:underline}
+nav svg{position:absolute;inset:0;width:100%;height:100%;display:none;fill:none;stroke:#111;stroke-width:2.5;stroke-linecap:round}
+nav a[aria-current] svg{display:block}
+
+footer{display:flex;gap:8px 26px;padding:16px 0 34px;font-size:18px;flex-wrap:wrap}
+footer a{padding:6px 0}
+
+/* Robots. Each one is in _includes/robots/. */
+.bot{border:0;background:none;padding:0;cursor:pointer;color:inherit;position:relative;display:block;-webkit-tap-highlight-color:transparent}
+.bot .d{width:100%}
+.say{position:absolute;font:26px/1 "Gochi Hand","Comic Sans MS",cursive;white-space:nowrap;opacity:0;transition:opacity .15s}
+.hey .say{opacity:1}
+
+.ledge{position:relative;margin:150px 0 76px}
+.bot-sit{position:absolute;right:3%;bottom:6px;width:180px;transform:translateY(25.6%)}
+.bot-sit .say{left:-56px;top:34%}
+
+.about{display:grid;grid-template-columns:1fr 280px;gap:36px;align-items:start}
+.bot-photo{width:100%;margin-top:4px}
+.bot-photo .say{right:0;top:2%;font-size:23px}
+.bomb{transition:transform .3s}
+.hey .bomb{transform:translate(-110px,30px)}
+
+.hangout{display:grid;grid-template-columns:1fr 170px;gap:30px;min-height:300px}
+.hangout>div{padding-top:34px}
+.bot-hang{align-self:start;transform-origin:50% 0;margin-top:-9px}
+.bot-hang.hey{animation:swing 1.4s ease-in-out}
+.bot-hang .say{left:50%;bottom:-20px;transform:translateX(-50%)}
+@keyframes swing{20%{transform:rotate(9deg)}45%{transform:rotate(-7deg)}70%{transform:rotate(4deg)}}
+
+.bot-nap{width:210px;margin:44px 0 20px}
+.bot-nap .say{left:104%;top:20%}
+
+.bot-bits{width:min(100%,460px);margin-top:30px}
+.bot-bits .say{left:38%;top:6%}
+
+/* Posts */
+.posts{list-style:none}
+.posts li{display:flex;justify-content:space-between;gap:0 24px;flex-wrap:wrap}
+.posts li+li{margin-top:14px}
+.hangout .posts li{display:block}.hangout time{display:block}
+.post h1{max-width:20ch}
+.post .date{margin:10px 0 28px}
+.post ul,.post ol{margin:18px 0;padding-left:1.3em}
+.post li+li{margin-top:6px}
+.post figure{margin:30px 0}
+.post figure img{max-height:80vh;width:auto;margin:auto}
+.post figcaption{font-size:16px;line-height:1.45;color:#5c5c5c;margin-top:10px}
+.post blockquote{border:2.5px solid #111;border-radius:14px 10px 16px 9px;padding:20px 22px;margin:30px 0}
+.post blockquote h2{margin-top:0}
+.post pre{overflow-x:auto;background:#f3f3f3;border-radius:8px;padding:16px;font-size:15px;line-height:1.5}
+.post code{overflow-wrap:anywhere}
+.post table{display:block;overflow-x:auto}
+
+@media(max-width:600px){
+body{font-size:18px}
+.logo{width:100%}
+nav a:not(.logo){padding:8px 12px}
+nav a:nth-child(2){margin-left:-12px}
+.bot-sit{width:150px}.ledge{margin-top:130px}
+.about{grid-template-columns:1fr;gap:26px}
+.bot-photo{width:250px;order:-1}
+.hangout{grid-template-columns:1fr 110px;gap:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

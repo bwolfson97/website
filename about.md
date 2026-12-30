@@ -1,5 +1,5 @@
 ---
-# Your About page. Replace each paragraph that ends in {: .you} with your own words, and delete the {: .you}.
+# Your About page.
 title: About me
 permalink: /about/
 redirect_from: /now/
@@ -10,14 +10,7 @@ redirect_from: /now/
 <div class="about">
 <div markdown="1">
 
-Your first paragraph. Where you work and what you do there, in your words.
-{: .you}
-
-Your second paragraph. What you do outside of work, and why you like it.
-{: .you}
-
-Anything else. What you're up to now, how to reach you, what people always ask you.
-{: .you}
+I'm Brandon Wolfson. Currently I'm an AI researcher within Reality Labs Research at Meta. Before that, I was at Google working in Ads. Outside of work, I was really into improv comedy for 10+ years, and did some acting (including the indie film [*Coco World*](https://www.imdb.com/title/tt31031735/) and going to acting school in NYC for a summer).
 
 </div>
 {% include robots/photo.html %}

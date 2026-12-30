@@ -1,12 +1,11 @@
 ---
-# Your home page. Replace each line that ends in {: .you} with your own words, and delete the {: .you}.
+# Your home page.
+description: "Hi, I'm Brandon Wolfson, an AI researcher at Meta. Welcome to my site!"
 ---
 
-# Your one-line hello
-{: .you}
+# Hi, I'm Brandon Wolfson, an AI researcher at Meta.
 
-A sentence or two about who you are and what you do. This is the first thing people from X will read, so short works well.
-{: .you}
+Welcome to my site!
 
 <div class="ledge"><div class="rule"></div>
 {% include robots/sit.html %}
